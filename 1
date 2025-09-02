@@ -1,0 +1,29 @@
+public enum ComicIssue {
+    WickWhiskers,
+    JackpotJoe,
+    ScratchyLuna,
+    MayoMoth,
+    ThePenciler,
+    VinegarTwins,
+    JackpotSoul
+}
+
+public class ComicTracker : MonoBehaviour {
+    private Dictionary<ComicIssue, bool> unlockedIssues = new();
+    private Dictionary<ComicIssue, bool> foilVariants = new();
+
+    void Start() {
+        foreach (ComicIssue issue in System.Enum.GetValues(typeof(ComicIssue))) {
+            unlockedIssues[issue] = false;
+            foilVariants[issue] = false;
+        }
+    }
+
+    public void UnlockIssue(ComicIssue issue, bool isFoil = false) {
+        unlockedIssues[issue] = true;
+        if (isFoil) foilVariants[issue] = true;
+    }
+
+    public bool IsUnlocked(ComicIssue issue) => unlockedIssues[issue];
+    public bool HasFoil(ComicIssue issue) => foilVariants[issue];
+}
